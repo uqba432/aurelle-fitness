@@ -1,0 +1,260 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Aurelle Fitness | Your wellness journey starts here{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="absolute -top-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-ocean-300/30 blur-3xl"></div>
+  <div class="absolute top-40 right-0 w-96 h-96 rounded-full bg-gold-400/10 blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 pt-14 pb-10 grid md:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-600 font-medium">
+        <span class="w-8 h-px bg-gold-500"></span> Free for everyone
+      </p>
+
+      <h1 class="mt-6 font-serif text-5xl md:text-7xl leading-[1.05] text-ocean-900">
+        Your wellness journey <span class="italic text-ocean-600">starts here</span>
+      </h1>
+
+      <p class="mt-7 text-lg text-ink-700 leading-relaxed max-w-lg">
+        Yoga, pilates, strength and cardio, guided by expert trainers.
+        No membership, no payment. Just move.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="{% url 'workouts:list' %}" class="px-8 py-4 rounded-full bg-ocean-800 text-white hover:bg-ocean-900 shadow-xl shadow-ocean-800/25 hover:-translate-y-0.5 transition duration-300">
+          Explore Workouts
+        </a>
+
+        <a href="{% url 'programs:list' %}" class="px-8 py-4 rounded-full border border-ocean-800/40 text-ocean-800 hover:bg-white hover:border-ocean-800 transition duration-300">
+          View Programs
+        </a>
+
+        <a href="{% url 'workouts:trainer_list' %}" class="px-8 py-4 rounded-full border border-gold-500 text-ocean-800 hover:bg-gold-400 hover:border-gold-400 hover:-translate-y-0.5 transition duration-300">
+          Meet Our Trainers
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero image -->
+    <div class="reveal relative">
+      <div class="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-ocean-300 via-mist-200 to-mist-100 shadow-2xl shadow-ocean-800/20">
+
+        <img src="{% static 'img/hero-inner-card.jpg' %}"
+             alt="Woman practicing Lotus Pose meditation in a premium yoga studio"
+             class="absolute inset-0 w-full h-full object-cover"
+             onerror="this.style.display='none'">
+
+        <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/30 to-transparent"></div>
+      </div>
+
+      <div class="absolute -left-6 bottom-12 bg-white/90 backdrop-blur rounded-2xl px-6 py-4 shadow-xl shadow-ocean-800/15 border border-white">
+        <p class="font-serif text-3xl text-ocean-900">6+</p>
+        <p class="text-xs text-ink-500 tracking-wide">Workouts</p>
+      </div>
+
+      <div class="absolute -right-4 top-10 bg-ocean-900 text-white rounded-2xl px-5 py-3 shadow-xl">
+        <p class="text-xs tracking-wide text-gold-400">&#9733; Always free</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Stats strip -->
+<section class="max-w-7xl mx-auto px-6 mt-10">
+  <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-y-8 rounded-3xl bg-white border border-mist-200 shadow-sm py-10 text-center">
+
+    <div class="md:border-r border-mist-200">
+      <p class="font-serif text-4xl text-ocean-900">6+</p>
+      <p class="mt-1 text-xs uppercase tracking-[0.2em] text-ink-500">Workouts</p>
+    </div>
+
+    <a href="{% url 'workouts:trainer_list' %}" class="md:border-r border-mist-200 block hover:-translate-y-1 transition duration-300">
+      <p class="font-serif text-4xl text-ocean-900">{{ trainer_count }}</p>
+      <p class="mt-1 text-xs uppercase tracking-[0.2em] text-ink-500">Expert trainers →</p>
+    </a>
+
+    <div class="md:border-r border-mist-200">
+      <p class="font-serif text-4xl text-ocean-900">5</p>
+      <p class="mt-1 text-xs uppercase tracking-[0.2em] text-ink-500">Activity types</p>
+    </div>
+
+    <div>
+      <p class="font-serif text-4xl text-gold-600">100%</p>
+      <p class="mt-1 text-xs uppercase tracking-[0.2em] text-ink-500">Free forever</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Featured workouts -->
+<section class="max-w-7xl mx-auto px-6 mt-28">
+  <div class="reveal flex items-end justify-between mb-12">
+    <div>
+      <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-600 font-medium">
+        <span class="w-8 h-px bg-gold-500"></span> Handpicked
+      </p>
+
+      <h2 class="mt-4 font-serif text-4xl md:text-5xl text-ocean-900">Featured workouts</h2>
+    </div>
+
+    <a href="{% url 'workouts:list' %}" class="hidden sm:inline-flex items-center gap-2 text-sm text-ocean-800 hover:gap-3 transition-all">
+      See all workouts <span>&rarr;</span>
+    </a>
+  </div>
+
+  <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
+
+    {% for w in featured %}
+
+    <article class="reveal group bg-white rounded-[1.75rem] overflow-hidden border border-mist-200 shadow-sm hover:shadow-2xl hover:shadow-ocean-800/15 hover:-translate-y-2 transition duration-500">
+
+      <div class="relative h-72 overflow-hidden bg-gradient-to-br from-ocean-300 via-mist-200 to-mist-100">
+
+        {% if w.image %}
+          <img src="{{ w.image.url }}" alt="{{ w.title }}"
+               class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+        {% else %}
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="font-serif text-5xl text-white/70 group-hover:scale-110 transition duration-700">{{ w.get_activity_type_display }}</span>
+          </div>
+        {% endif %}
+
+        <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/55 via-transparent to-transparent"></div>
+
+        <span class="absolute top-4 left-4 text-xs px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur text-ocean-900 font-medium">
+          {{ w.duration_minutes }} min
+        </span>
+
+        <button type="button" aria-label="Favourite"
+                class="fav-btn absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur flex items-center justify-center text-ocean-900 hover:scale-110 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.5 5c2 0 3.5 1.1 5.5 3 2-1.9 3.5-3 5.5-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z"/>
+          </svg>
+        </button>
+
+        <span class="absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.18em] text-white/95">
+          {{ w.get_level_display }}
+        </span>
+      </div>
+
+      <div class="p-6">
+        <h3 class="font-serif text-2xl text-ocean-900 leading-snug">{{ w.title }}</h3>
+
+        {% if w.trainer %}
+        <div class="mt-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-ocean-800 text-white text-xs font-medium flex items-center justify-center">
+            {{ w.trainer.name|slice:":1" }}
+          </span>
+
+          <a href="{% url 'workouts:trainer_detail' w.trainer.pk %}"
+             class="text-sm text-ink-500 hover:text-ocean-800 transition">
+            with <span class="text-ink-700 font-medium">{{ w.trainer.name }}</span> →
+          </a>
+        </div>
+        {% endif %}
+
+        <div class="mt-5 pt-5 border-t border-mist-100 flex items-center justify-between">
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-mist-100 text-ocean-800">{{ w.get_activity_type_display }}</span>
+
+            {% if w.calories %}
+              <span class="text-xs px-3 py-1 rounded-full bg-mist-100 text-ocean-800">{{ w.calories }} kcal</span>
+            {% endif %}
+          </div>
+
+          <a href="{% url 'workouts:detail' w.pk %}" class="text-ocean-800 text-lg group-hover:translate-x-1 transition" aria-label="View workout">&rarr;</a>
+        </div>
+      </div>
+
+    </article>
+
+    {% empty %}
+
+    <p class="col-span-full text-ink-500">Abhi koi featured workout nahi hai.</p>
+
+    {% endfor %}
+
+  </div>
+</section>
+
+
+<!-- Programs banner -->
+<section class="max-w-7xl mx-auto px-6 mt-28">
+  <div class="reveal relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-ocean-800 to-ocean-900 px-8 py-20 md:px-16 grid md:grid-cols-2 gap-10 items-center">
+
+    <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-ocean-400/20 blur-3xl"></div>
+    <div class="absolute -left-10 bottom-0 w-60 h-60 rounded-full bg-gold-400/10 blur-3xl"></div>
+
+    <div class="relative">
+      <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-400 font-medium">
+        <span class="w-8 h-px bg-gold-400"></span> Programs
+      </p>
+
+      <h2 class="mt-4 font-serif text-4xl md:text-5xl text-white leading-tight">Follow a plan, step by step</h2>
+
+      <p class="mt-5 text-mist-200 leading-relaxed max-w-md">
+        Beginner plans, flexibility plans and more. Ready-made weekly programs, completely free.
+      </p>
+    </div>
+
+    <div class="relative md:text-right">
+      <a href="{% url 'programs:list' %}" class="inline-block px-9 py-4 rounded-full bg-gold-400 text-ocean-900 font-medium hover:bg-gold-500 hover:-translate-y-0.5 shadow-xl shadow-black/20 transition duration-300">
+        Explore Programs
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Testimonials -->
+<section class="max-w-7xl mx-auto px-6 mt-28">
+  <div class="reveal text-center mb-14">
+    <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold-600 font-medium">
+      <span class="w-8 h-px bg-gold-500"></span> Kind words <span class="w-8 h-px bg-gold-500"></span>
+    </p>
+
+    <h2 class="mt-4 font-serif text-4xl md:text-5xl text-ocean-900">Loved by our community</h2>
+  </div>
+
+  <div class="grid gap-7 md:grid-cols-3">
+
+    <blockquote class="reveal bg-white rounded-[1.75rem] p-9 border border-mist-200 shadow-sm hover:shadow-xl hover:shadow-ocean-800/10 hover:-translate-y-1 transition duration-500">
+      <p class="text-gold-500 tracking-widest text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="mt-5 leading-relaxed">"The slow flow sessions changed my mornings. Calm, simple and beautifully guided."</p>
+      <footer class="mt-7 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-full bg-ocean-300 text-ocean-900 font-medium flex items-center justify-center">S</span>
+        <span class="text-sm text-ocean-900 font-medium">Sara A.</span>
+      </footer>
+    </blockquote>
+
+    <blockquote class="reveal bg-white rounded-[1.75rem] p-9 border border-mist-200 shadow-sm hover:shadow-xl hover:shadow-ocean-800/10 hover:-translate-y-1 transition duration-500">
+      <p class="text-gold-500 tracking-widest text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="mt-5 leading-relaxed">"Finally a fitness site that is clean and free. The filters make finding workouts so easy."</p>
+      <footer class="mt-7 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-full bg-ocean-300 text-ocean-900 font-medium flex items-center justify-center">H</span>
+        <span class="text-sm text-ocean-900 font-medium">Hamza R.</span>
+      </footer>
+    </blockquote>
+
+    <blockquote class="reveal bg-white rounded-[1.75rem] p-9 border border-mist-200 shadow-sm hover:shadow-xl hover:shadow-ocean-800/10 hover:-translate-y-1 transition duration-500">
+      <p class="text-gold-500 tracking-widest text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="mt-5 leading-relaxed">"I started as a total beginner. The programs gave me structure without any pressure."</p>
+      <footer class="mt-7 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-full bg-ocean-300 text-ocean-900 font-medium flex items-center justify-center">A</span>
+        <span class="text-sm text-ocean-900 font-medium">Ayesha K.</span>
+      </footer>
+    </blockquote>
+
+  </div>
+</section>
+
+{% endblock %}

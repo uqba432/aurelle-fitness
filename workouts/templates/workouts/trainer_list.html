@@ -1,0 +1,176 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-[#0f3556] via-[#17507d] to-[#236d9e] py-24">
+    <div class="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-[#87ceeb]/20 blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-[#d9bb78]/20 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 text-center">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-[#d9bb78]">
+            Meet Our Experts
+        </p>
+
+        <h1 class="font-serif text-4xl font-bold text-white md:text-6xl">
+            Meet Your Fitness Trainers
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-blue-100 md:text-lg">
+            Get inspired by experienced fitness professionals who are here
+            to guide and support your fitness journey.
+        </p>
+    </div>
+</section>
+
+
+<!-- Trainers Section -->
+<section class="bg-[#f5fafd] px-6 py-20">
+    <div class="mx-auto max-w-7xl">
+
+        <div class="mb-12 text-center reveal">
+            <p class="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#c39b45]">
+                Your Fitness Team
+            </p>
+
+            <h2 class="font-serif text-3xl font-bold text-[#0f3556] md:text-4xl">
+                Our Professional Trainers
+            </h2>
+
+            <p class="mx-auto mt-4 max-w-xl text-[#5b7285]">
+                Discover our trainers and find the right guidance for your goals.
+            </p>
+        </div>
+
+
+        {% if trainers %}
+
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+            {% for trainer in trainers %}
+
+            <div class="reveal group overflow-hidden rounded-3xl border border-[#e6f3fb] bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-xl">
+
+                <!-- Trainer Image -->
+                <div class="relative h-80 overflow-hidden bg-gradient-to-br from-[#cfe8f7] to-[#e6f3fb]">
+
+                    {% if trainer.photo %}
+                        <img
+                            src="{{ trainer.photo.url }}"
+                            alt="{{ trainer.name }}"
+                            class="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                        >
+                    {% else %}
+                        <div class="flex h-full items-center justify-center">
+                            <div class="flex h-36 w-36 items-center justify-center rounded-full bg-white/70 text-5xl font-serif font-bold text-[#2b86c5] shadow-lg">
+                                {{ trainer.name|first|upper }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0f3556]/50 to-transparent"></div>
+                </div>
+
+
+                <!-- Trainer Information -->
+                <div class="p-7">
+
+                    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#c39b45]">
+                        Fitness Professional
+                    </p>
+
+                    <h3 class="font-serif text-2xl font-bold text-[#0f3556] transition group-hover:text-[#2b86c5]">
+                        {{ trainer.name }}
+                    </h3>
+
+                    <p class="mt-2 text-sm font-medium text-[#2b86c5]">
+                        {{ trainer.specialization }}
+                    </p>
+
+                    {% if trainer.bio %}
+                    <p class="mt-4 text-sm leading-7 text-[#5b7285]">
+                        {{ trainer.bio|truncatewords:22 }}
+                    </p>
+                    {% else %}
+                    <p class="mt-4 text-sm leading-7 text-[#5b7285]">
+                        Explore this trainer's fitness expertise and workouts.
+                    </p>
+                    {% endif %}
+
+                    <a
+                        href="{% url 'workouts:trainer_detail' trainer.pk %}"
+                        class="mt-7 inline-flex items-center gap-2 rounded-full bg-[#17507d] px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-[#0f3556] hover:shadow-lg"
+                    >
+                        View Profile
+                        <span class="transition group-hover:translate-x-1">→</span>
+                    </a>
+
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty State -->
+        <div class="reveal rounded-3xl border border-[#e6f3fb] bg-white px-6 py-20 text-center shadow-sm">
+
+            <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[#e6f3fb] text-3xl">
+                💪
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-[#0f3556]">
+                Trainers Coming Soon
+            </h3>
+
+            <p class="mx-auto mt-4 max-w-md text-[#5b7285]">
+                Our fitness trainers will be introduced here soon.
+                Stay connected and keep moving towards your goals.
+            </p>
+
+            <a
+                href="{% url 'workouts:list' %}"
+                class="mt-8 inline-block rounded-full bg-[#17507d] px-7 py-3 font-semibold text-white transition hover:bg-[#0f3556]"
+            >
+                Explore Workouts
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- Bottom CTA -->
+<section class="bg-gradient-to-r from-[#0f3556] via-[#17507d] to-[#236d9e] px-6 py-16">
+    <div class="mx-auto max-w-4xl text-center reveal">
+
+        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#d9bb78]">
+            Keep Moving Forward
+        </p>
+
+        <h2 class="font-serif text-3xl font-bold text-white md:text-4xl">
+            Your Fitness Journey Starts Here
+        </h2>
+
+        <p class="mx-auto mt-5 max-w-xl leading-7 text-blue-100">
+            Explore workouts designed to help you build strength,
+            improve stamina and feel your best.
+        </p>
+
+        <a
+            href="{% url 'workouts:list' %}"
+            class="mt-8 inline-block rounded-full bg-[#d9bb78] px-8 py-4 font-semibold text-[#0f3556] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-white"
+        >
+            Explore Workouts →
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

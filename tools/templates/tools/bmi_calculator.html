@@ -1,0 +1,506 @@
+
+{% extends 'base.html' %}
+
+{% block title %}BMI Calculator | Aurelle Fitness{% endblock %}
+
+{% block content %}
+
+<section class="relative overflow-hidden bg-gradient-to-br from-ocean-900 via-ocean-800 to-ocean-700 text-white">
+    <div class="absolute -top-32 -right-20 w-96 h-96 bg-ocean-400/20 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-20 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-20 md:py-28 text-center">
+        <p class="text-gold-400 uppercase tracking-[0.3em] text-xs font-semibold mb-5">
+            Aurelle Fitness Tools
+        </p>
+
+        <h1 class="font-serif text-4xl md:text-6xl leading-tight">
+            Understand Your <span class="text-gold-400">Body</span>
+        </h1>
+
+        <p class="mt-6 max-w-2xl mx-auto text-mist-200 leading-relaxed">
+            Calculate your Body Mass Index and learn what your result means.
+            A simple first step towards understanding your fitness.
+        </p>
+    </div>
+</section>
+
+
+<section class="max-w-7xl mx-auto px-6 py-20">
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+        <!-- Calculator -->
+        <div class="bg-white rounded-3xl shadow-xl shadow-ocean-900/5 border border-mist-200 p-7 md:p-10 reveal">
+
+            <div class="mb-8">
+                <p class="text-gold-600 text-xs font-semibold uppercase tracking-[0.25em]">
+                    BMI Calculator
+                </p>
+
+                <h2 class="font-serif text-3xl text-ocean-900 mt-3">
+                    Calculate Your BMI
+                </h2>
+
+                <p class="text-ink-500 text-sm mt-3 leading-relaxed">
+                    Enter your height and weight below to calculate your BMI.
+                </p>
+            </div>
+
+            <form id="bmiForm" class="space-y-6">
+
+                <!-- Unit selection -->
+                <div>
+                    <label class="block text-sm font-medium text-ink-700 mb-3">
+                        Measurement Unit
+                    </label>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button
+                            type="button"
+                            id="metricBtn"
+                            class="unit-btn rounded-xl border-2 border-ocean-700 bg-ocean-700 text-white py-3 font-medium transition">
+                            Metric (kg / cm)
+                        </button>
+
+                        <button
+                            type="button"
+                            id="imperialBtn"
+                            class="unit-btn rounded-xl border-2 border-mist-200 text-ink-700 py-3 font-medium hover:border-ocean-600 transition">
+                            Imperial (lbs / ft)
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- Metric inputs -->
+                <div id="metricInputs" class="space-y-5">
+
+                    <div>
+                        <label for="weightKg" class="block text-sm font-medium text-ink-700 mb-2">
+                            Weight (kg)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="weightKg"
+                            min="1"
+                            max="500"
+                            step="0.1"
+                            placeholder="Example: 70"
+                            class="w-full rounded-xl border border-mist-300 bg-mist-50 px-5 py-4 outline-none focus:border-ocean-600 focus:ring-4 focus:ring-ocean-600/10 transition">
+                    </div>
+
+                    <div>
+                        <label for="heightCm" class="block text-sm font-medium text-ink-700 mb-2">
+                            Height (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="heightCm"
+                            min="50"
+                            max="300"
+                            step="0.1"
+                            placeholder="Example: 175"
+                            class="w-full rounded-xl border border-mist-300 bg-mist-50 px-5 py-4 outline-none focus:border-ocean-600 focus:ring-4 focus:ring-ocean-600/10 transition">
+                    </div>
+
+                </div>
+
+
+                <!-- Imperial inputs -->
+                <div id="imperialInputs" class="space-y-5 hidden">
+
+                    <div>
+                        <label for="weightLbs" class="block text-sm font-medium text-ink-700 mb-2">
+                            Weight (lbs)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="weightLbs"
+                            min="2"
+                            max="1100"
+                            step="0.1"
+                            placeholder="Example: 154"
+                            class="w-full rounded-xl border border-mist-300 bg-mist-50 px-5 py-4 outline-none focus:border-ocean-600 focus:ring-4 focus:ring-ocean-600/10 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-ink-700 mb-2">
+                            Height
+                        </label>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <input
+                                type="number"
+                                id="heightFt"
+                                min="1"
+                                max="8"
+                                placeholder="Feet"
+                                class="w-full rounded-xl border border-mist-300 bg-mist-50 px-5 py-4 outline-none focus:border-ocean-600 focus:ring-4 focus:ring-ocean-600/10 transition">
+
+                            <input
+                                type="number"
+                                id="heightIn"
+                                min="0"
+                                max="11.9"
+                                step="0.1"
+                                placeholder="Inches"
+                                class="w-full rounded-xl border border-mist-300 bg-mist-50 px-5 py-4 outline-none focus:border-ocean-600 focus:ring-4 focus:ring-ocean-600/10 transition">
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <p id="bmiError" class="hidden text-sm text-red-600 bg-red-50 rounded-xl p-3" role="alert"></p>
+
+                <button
+                    type="submit"
+                    class="w-full rounded-full bg-ocean-800 text-white py-4 font-semibold tracking-wide hover:bg-ocean-900 shadow-lg shadow-ocean-800/20 transition hover:-translate-y-0.5">
+                    Calculate My BMI
+                </button>
+
+                <button
+                    type="button"
+                    id="resetBtn"
+                    class="w-full text-sm text-ink-500 hover:text-ocean-700 transition">
+                    Reset Calculator
+                </button>
+
+            </form>
+
+
+            <!-- Result -->
+            <div id="bmiResult" class="hidden mt-10 rounded-2xl border border-mist-200 bg-mist-50 p-6">
+
+                <p class="text-xs uppercase tracking-[0.2em] font-semibold text-gold-600">
+                    Your BMI Result
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 mt-4">
+
+                    <div>
+                        <p id="bmiValue" class="font-serif text-5xl text-ocean-900">
+                            0.0
+                        </p>
+
+                        <p class="text-sm text-ink-500 mt-1">
+                            Body Mass Index
+                        </p>
+                    </div>
+
+                    <span id="bmiCategory" class="rounded-full px-5 py-2 text-sm font-semibold bg-green-100 text-green-800">
+                        Healthy
+                    </span>
+
+                </div>
+
+                <div class="mt-6">
+                    <div class="flex justify-between text-xs text-ink-500 mb-2">
+                        <span>Underweight</span>
+                        <span>Healthy</span>
+                        <span>Overweight</span>
+                        <span>Obesity</span>
+                    </div>
+
+                    <div class="h-3 rounded-full overflow-hidden flex">
+                        <div class="w-[18.5%] bg-blue-400"></div>
+                        <div class="w-[6.5%] bg-green-500"></div>
+                        <div class="w-[5%] bg-yellow-400"></div>
+                        <div class="flex-1 bg-red-400"></div>
+                    </div>
+                </div>
+
+                <p id="bmiMessage" class="text-sm text-ink-700 leading-relaxed mt-6"></p>
+
+                <p class="text-xs text-ink-500 leading-relaxed mt-5 border-t border-mist-200 pt-4">
+                    This result is an estimate, not a medical diagnosis.
+                    BMI does not directly measure body fat or distinguish
+                    muscle from fat.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Information -->
+        <div class="space-y-7 reveal">
+
+            <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">
+                    Know Your Numbers
+                </p>
+
+                <h2 class="font-serif text-3xl md:text-4xl text-ocean-900 mt-3">
+                    What Does Your BMI Mean?
+                </h2>
+
+                <p class="text-ink-500 leading-relaxed mt-5">
+                    BMI is a screening measurement calculated using your
+                    weight and height. It can provide a general indication
+                    of weight category for adults.
+                </p>
+            </div>
+
+
+            <div class="grid sm:grid-cols-2 gap-4">
+
+                <div class="rounded-2xl bg-blue-50 border border-blue-100 p-6">
+                    <div class="w-3 h-3 rounded-full bg-blue-400 mb-4"></div>
+                    <h3 class="font-semibold text-ocean-900">Underweight</h3>
+                    <p class="text-sm text-ink-500 mt-2">BMI below 18.5</p>
+                </div>
+
+                <div class="rounded-2xl bg-green-50 border border-green-100 p-6">
+                    <div class="w-3 h-3 rounded-full bg-green-500 mb-4"></div>
+                    <h3 class="font-semibold text-ocean-900">Healthy Weight</h3>
+                    <p class="text-sm text-ink-500 mt-2">BMI 18.5 – 24.9</p>
+                </div>
+
+                <div class="rounded-2xl bg-yellow-50 border border-yellow-100 p-6">
+                    <div class="w-3 h-3 rounded-full bg-yellow-400 mb-4"></div>
+                    <h3 class="font-semibold text-ocean-900">Overweight</h3>
+                    <p class="text-sm text-ink-500 mt-2">BMI 25 – 29.9</p>
+                </div>
+
+                <div class="rounded-2xl bg-red-50 border border-red-100 p-6">
+                    <div class="w-3 h-3 rounded-full bg-red-400 mb-4"></div>
+                    <h3 class="font-semibold text-ocean-900">Obesity</h3>
+                    <p class="text-sm text-ink-500 mt-2">BMI 30 or above</p>
+                </div>
+
+            </div>
+
+
+            <div class="bg-gradient-to-br from-ocean-900 to-ocean-700 rounded-3xl p-8 text-white">
+
+                <p class="text-gold-400 text-xs uppercase tracking-[0.2em] font-semibold">
+                    A Healthy Reminder
+                </p>
+
+                <h3 class="font-serif text-2xl mt-4">
+                    Fitness Is More Than a Number.
+                </h3>
+
+                <p class="text-mist-200 text-sm leading-relaxed mt-4">
+                    Strength, energy, sleep, nutrition and overall wellbeing
+                    also matter. Use your BMI as one piece of information,
+                    not the complete picture.
+                </p>
+
+                <a href="{% url 'workouts:list' %}"
+                   class="inline-flex mt-7 rounded-full bg-gold-500 text-white px-6 py-3 text-sm font-semibold hover:bg-gold-600 transition">
+                    Explore Workouts
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const bmiForm = document.getElementById('bmiForm');
+
+    const metricBtn = document.getElementById('metricBtn');
+    const imperialBtn = document.getElementById('imperialBtn');
+
+    const metricInputs = document.getElementById('metricInputs');
+    const imperialInputs = document.getElementById('imperialInputs');
+
+    const bmiResult = document.getElementById('bmiResult');
+    const bmiError = document.getElementById('bmiError');
+
+    const bmiValue = document.getElementById('bmiValue');
+    const bmiCategory = document.getElementById('bmiCategory');
+    const bmiMessage = document.getElementById('bmiMessage');
+
+    const resetBtn = document.getElementById('resetBtn');
+
+    let currentUnit = 'metric';
+
+
+    function clearResult() {
+        bmiResult.classList.add('hidden');
+        bmiError.classList.add('hidden');
+        bmiError.textContent = '';
+    }
+
+
+    function showError(message) {
+        bmiError.textContent = message;
+        bmiError.classList.remove('hidden');
+        bmiResult.classList.add('hidden');
+    }
+
+
+    metricBtn.addEventListener('click', function () {
+
+        currentUnit = 'metric';
+
+        metricInputs.classList.remove('hidden');
+        imperialInputs.classList.add('hidden');
+
+        metricBtn.className =
+            'unit-btn rounded-xl border-2 border-ocean-700 bg-ocean-700 text-white py-3 font-medium transition';
+
+        imperialBtn.className =
+            'unit-btn rounded-xl border-2 border-mist-200 text-ink-700 py-3 font-medium hover:border-ocean-600 transition';
+
+        clearResult();
+    });
+
+
+    imperialBtn.addEventListener('click', function () {
+
+        currentUnit = 'imperial';
+
+        imperialInputs.classList.remove('hidden');
+        metricInputs.classList.add('hidden');
+
+        imperialBtn.className =
+            'unit-btn rounded-xl border-2 border-ocean-700 bg-ocean-700 text-white py-3 font-medium transition';
+
+        metricBtn.className =
+            'unit-btn rounded-xl border-2 border-mist-200 text-ink-700 py-3 font-medium hover:border-ocean-600 transition';
+
+        clearResult();
+    });
+
+
+    function displayResult(bmi) {
+
+        const roundedBMI = bmi.toFixed(1);
+
+        let category = '';
+        let message = '';
+        let badgeClass = '';
+
+        if (bmi < 18.5) {
+
+            category = 'Underweight';
+            message = 'Your BMI is below the standard adult healthy-weight range. Consider discussing your nutrition and health goals with a healthcare professional.';
+            badgeClass = 'bg-blue-100 text-blue-800';
+
+        } else if (bmi < 25) {
+
+            category = 'Healthy Weight';
+            message = 'Your BMI falls within the standard adult healthy-weight range. Continue focusing on balanced nutrition, regular movement and overall wellbeing.';
+            badgeClass = 'bg-green-100 text-green-800';
+
+        } else if (bmi < 30) {
+
+            category = 'Overweight';
+            message = 'Your BMI is above the standard adult healthy-weight range. Remember that BMI is only a screening measure and does not assess body composition.';
+            badgeClass = 'bg-yellow-100 text-yellow-800';
+
+        } else {
+
+            category = 'Obesity';
+            message = 'Your BMI is within the obesity range for adults. Consider discussing your overall health and suitable goals with a healthcare professional.';
+            badgeClass = 'bg-red-100 text-red-800';
+
+        }
+
+        bmiValue.textContent = roundedBMI;
+        bmiCategory.textContent = category;
+        bmiCategory.className =
+            'rounded-full px-5 py-2 text-sm font-semibold ' + badgeClass;
+
+        bmiMessage.textContent = message;
+
+        bmiResult.classList.remove('hidden');
+        bmiError.classList.add('hidden');
+
+        bmiResult.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest'
+        });
+    }
+
+
+    bmiForm.addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        let weight = 0;
+        let height = 0;
+
+        if (currentUnit === 'metric') {
+
+            weight = parseFloat(document.getElementById('weightKg').value);
+            height = parseFloat(document.getElementById('heightCm').value);
+
+            if (!Number.isFinite(weight) || !Number.isFinite(height) ||
+                weight < 1 || weight > 500 || height < 50 || height > 300) {
+
+                showError('Please enter a valid weight (1–500 kg) and height (50–300 cm).');
+                return;
+            }
+
+            height = height / 100;
+
+        } else {
+
+            weight = parseFloat(document.getElementById('weightLbs').value);
+
+            const feet = parseFloat(document.getElementById('heightFt').value);
+            const inches = parseFloat(document.getElementById('heightIn').value || 0);
+
+            if (!Number.isFinite(weight) || !Number.isFinite(feet) ||
+                !Number.isFinite(inches) || weight < 2 || weight > 1100 ||
+                feet < 1 || feet > 8 || inches < 0 || inches >= 12) {
+
+                showError('Please enter valid weight, feet and inches.');
+                return;
+            }
+
+            weight = weight * 0.45359237;
+            height = (feet * 12 + inches) * 0.0254;
+
+        }
+
+        const bmi = weight / (height * height);
+
+        if (!Number.isFinite(bmi) || bmi <= 0 || bmi > 150) {
+            showError('Please check your height and weight values.');
+            return;
+        }
+
+        displayResult(bmi);
+
+    });
+
+
+    resetBtn.addEventListener('click', function () {
+
+        bmiForm.reset();
+
+        currentUnit = 'metric';
+
+        metricInputs.classList.remove('hidden');
+        imperialInputs.classList.add('hidden');
+
+        metricBtn.className =
+            'unit-btn rounded-xl border-2 border-ocean-700 bg-ocean-700 text-white py-3 font-medium transition';
+
+        imperialBtn.className =
+            'unit-btn rounded-xl border-2 border-mist-200 text-ink-700 py-3 font-medium hover:border-ocean-600 transition';
+
+        clearResult();
+
+    });
+
+});
+</script>
+
+{% endblock %}

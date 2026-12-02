@@ -1,0 +1,233 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Programs Hero -->
+<section class="relative overflow-hidden bg-gradient-to-br from-[#0f3556] via-[#17507d] to-[#236d9e] text-white">
+    <div class="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-[#87ceeb]/20 blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#d9bb78]/20 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 py-24 text-center md:py-32">
+        <span class="mb-6 inline-block rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-medium tracking-widest text-[#e9d39f]">
+            YOUR FITNESS JOURNEY
+        </span>
+
+        <h1 class="mx-auto max-w-4xl font-serif text-4xl font-bold leading-tight md:text-6xl">
+            Fitness Programs Designed for You
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-blue-100 md:text-lg">
+            Discover structured fitness programs that help you build strength,
+            improve flexibility and create healthier habits at your own pace.
+        </p>
+
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+            <a href="#all-programs"
+               class="rounded-full bg-[#d9bb78] px-8 py-3.5 font-semibold text-[#173c5c] shadow-lg transition hover:-translate-y-1 hover:bg-[#e7cc91]">
+                Explore Programs
+            </a>
+
+            <a href="{% url 'workouts:list' %}"
+               class="rounded-full border border-white/40 px-8 py-3.5 font-semibold text-white transition hover:bg-white/10">
+                Browse Workouts
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- Programs Introduction -->
+<section class="mx-auto max-w-7xl px-6 py-20">
+    <div class="mx-auto max-w-3xl text-center reveal">
+        <span class="text-sm font-bold uppercase tracking-[0.25em] text-[#a8832f]">
+            Find Your Path
+        </span>
+
+        <h2 class="mt-4 font-serif text-3xl font-bold text-[#17507d] md:text-4xl">
+            Choose a Program That Moves You Forward
+        </h2>
+
+        <p class="mt-5 leading-8 text-[#5b7285]">
+            Whether you are just getting started or ready for a new challenge,
+            find a program that fits your goals, schedule and fitness level.
+        </p>
+    </div>
+</section>
+
+
+<!-- All Programs -->
+<section id="all-programs" class="bg-[#f5fafd] py-20">
+    <div class="mx-auto max-w-7xl px-6">
+
+        <div class="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end reveal">
+            <div>
+                <span class="text-sm font-bold uppercase tracking-[0.2em] text-[#a8832f]">
+                    Explore & Grow
+                </span>
+
+                <h2 class="mt-3 font-serif text-3xl font-bold text-[#17507d] md:text-4xl">
+                    Our Fitness Programs
+                </h2>
+            </div>
+
+            <p class="text-sm font-medium text-[#5b7285]">
+                {{ programs|length }} program{{ programs|length|pluralize }}
+                available
+            </p>
+        </div>
+
+
+        {% if programs %}
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+            {% for program in programs %}
+
+            <article class="group overflow-hidden rounded-3xl border border-[#dcecf5] bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-xl reveal">
+
+                <!-- Program Image -->
+                <div class="relative h-64 overflow-hidden bg-gradient-to-br from-[#17507d] to-[#87ceeb]">
+
+                    {% if program.image %}
+                        <img src="{{ program.image.url }}"
+                             alt="{{ program.title }}"
+                             class="h-full w-full object-cover transition duration-700 group-hover:scale-110">
+                    {% else %}
+                        <div class="flex h-full items-center justify-center">
+                            <div class="text-center text-white">
+                                <div class="text-6xl">✦</div>
+                                <p class="mt-3 font-serif text-xl font-semibold">
+                                    Aurelle Fitness
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0f3556]/75 via-transparent to-transparent"></div>
+
+                    {% if program.is_featured %}
+                    <span class="absolute left-5 top-5 rounded-full bg-[#d9bb78] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#173c5c] shadow">
+                        Featured
+                    </span>
+                    {% endif %}
+
+                    <span class="absolute bottom-5 left-5 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                        {{ program.get_level_display }}
+                    </span>
+                </div>
+
+
+                <!-- Program Information -->
+                <div class="p-7">
+
+                    <h3 class="font-serif text-2xl font-bold text-[#17507d] transition group-hover:text-[#2b86c5]">
+                        {{ program.title }}
+                    </h3>
+
+                    <p class="mt-4 text-sm leading-7 text-[#5b7285]">
+                        {{ program.description|truncatewords:24 }}
+                    </p>
+
+                    <!-- Program Stats -->
+                    <div class="mt-7 grid grid-cols-2 gap-4 border-t border-[#e6f3fb] pt-6">
+
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-[#87a0b3]">
+                                Duration
+                            </p>
+                            <p class="mt-2 font-bold text-[#17507d]">
+                                {{ program.duration_weeks }}
+                                Week{{ program.duration_weeks|pluralize }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-[#87a0b3]">
+                                Workout Days
+                            </p>
+                            <p class="mt-2 font-bold text-[#17507d]">
+                                {{ program.days.all|length }} Days
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-7 border-t border-[#e6f3fb] pt-5">
+                        <span class="text-sm font-semibold text-[#a8832f]">
+                            Structured Fitness Journey
+                        </span>
+                    </div>
+
+                    <!-- View Program Button -->
+                    <a href="{% url 'programs:detail' program.pk %}"
+                       class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#17507d] px-6 py-3.5 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-[#236d9e] hover:shadow-lg">
+                        View Program
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty State -->
+        <div class="rounded-3xl border border-dashed border-[#a9d6f0] bg-white px-6 py-20 text-center reveal">
+
+            <div class="text-5xl text-[#87ceeb]">✦</div>
+
+            <h3 class="mt-5 font-serif text-2xl font-bold text-[#17507d]">
+                Programs Coming Soon
+            </h3>
+
+            <p class="mx-auto mt-4 max-w-lg leading-7 text-[#5b7285]">
+                We are preparing exciting fitness programs for you.
+                Please check back soon for your next fitness journey.
+            </p>
+
+            <a href="{% url 'workouts:list' %}"
+               class="mt-8 inline-block rounded-full bg-[#17507d] px-8 py-3 font-semibold text-white transition hover:bg-[#236d9e]">
+                Explore Workouts
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- Bottom CTA -->
+<section class="relative mx-auto my-20 max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#17507d] to-[#0f3556] px-8 py-16 text-center text-white shadow-xl md:px-16">
+
+    <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#87ceeb]/20 blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-[#d9bb78]/20 blur-3xl"></div>
+
+    <div class="relative reveal">
+        <span class="text-sm font-bold uppercase tracking-[0.25em] text-[#e9d39f]">
+            Start Today
+        </span>
+
+        <h2 class="mx-auto mt-5 max-w-3xl font-serif text-3xl font-bold md:text-4xl">
+            Small Steps Today. Stronger You Tomorrow.
+        </h2>
+
+        <p class="mx-auto mt-5 max-w-2xl leading-8 text-blue-100">
+            Every fitness journey begins with one decision.
+            Find a workout and take your first step with Aurelle Fitness.
+        </p>
+
+        <a href="{% url 'workouts:list' %}"
+           class="mt-9 inline-block rounded-full bg-[#d9bb78] px-9 py-4 font-bold text-[#173c5c] shadow-lg transition hover:-translate-y-1 hover:bg-[#e7cc91]">
+            Start Your Journey
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

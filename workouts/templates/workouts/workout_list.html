@@ -1,0 +1,390 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Workouts | Aurelle Fitness{% endblock %}
+
+{% block content %}
+
+<!-- Luxury Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-br from-[#0f3556] via-[#17507d] to-[#236d9e]">
+
+  <div class="absolute -top-40 -left-32 w-[30rem] h-[30rem] rounded-full bg-ocean-300/20 blur-[100px] pointer-events-none"></div>
+  <div class="absolute -bottom-40 right-0 w-[32rem] h-[32rem] rounded-full bg-gold-400/15 blur-[110px] pointer-events-none"></div>
+  <div class="absolute top-1/2 right-1/3 w-72 h-72 rounded-full bg-white/5 blur-[90px] pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
+
+    <div class="reveal max-w-3xl">
+
+      <p class="inline-flex items-center gap-3 text-gold-400 text-xs font-semibold tracking-[0.3em] uppercase">
+        <span class="w-9 h-px bg-gold-400"></span>
+        Find your movement
+      </p>
+
+      <h1 class="mt-7 font-serif text-5xl md:text-7xl text-white leading-tight">
+        Explore <span class="italic text-[#d9bb78]">Workouts</span>
+      </h1>
+
+      <p class="mt-7 max-w-2xl text-mist-200 text-base md:text-lg leading-8">
+        Discover movement that feels right for you. From strength and cardio
+        to yoga and pilates, find your next favourite workout.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+
+        <span class="rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-5 py-2.5 text-sm text-white shadow-lg">
+          <span class="text-gold-400 mr-2">✦</span> Always free
+        </span>
+
+        <span class="rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-5 py-2.5 text-sm text-white shadow-lg">
+          <span class="text-gold-400 mr-2">✦</span> All fitness levels
+        </span>
+
+        <span class="rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-5 py-2.5 text-sm text-white shadow-lg">
+          <span class="text-gold-400 mr-2">✦</span> Move at your pace
+        </span>
+
+      </div>
+
+      <!-- Trainers Button -->
+      <div class="mt-8">
+        <a href="{% url 'workouts:trainer_list' %}"
+           class="inline-flex items-center gap-3 rounded-full border border-gold-400/70 bg-white/10 backdrop-blur-md px-7 py-3.5 text-sm font-medium text-white hover:bg-gold-400 hover:text-ocean-900 hover:-translate-y-1 transition duration-300">
+          Meet Our Trainers
+          <span>→</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="reveal mt-16 flex items-center gap-4">
+      <div class="h-px w-16 bg-gold-400/70"></div>
+      <p class="text-xs uppercase tracking-[0.25em] text-mist-300">
+        Your wellness, your journey
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Workouts Section -->
+<section class="relative overflow-hidden max-w-7xl mx-auto px-6 py-20">
+
+  <div class="absolute top-40 -right-40 w-80 h-80 rounded-full bg-ocean-300/10 blur-[100px] pointer-events-none"></div>
+
+  <div class="relative">
+
+    <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+
+      <div>
+        <p class="text-gold-600 text-xs font-semibold tracking-[0.25em] uppercase mb-3">
+          Your next session
+        </p>
+
+        <h2 class="font-serif text-3xl md:text-5xl text-ocean-900">
+          All Workouts
+        </h2>
+
+        <p class="mt-3 text-sm text-ink-500">
+          {{ result_count }} workout{{ result_count|pluralize }} available
+        </p>
+      </div>
+
+      <div class="hidden sm:block h-px flex-1 max-w-xs bg-gradient-to-r from-gold-400/60 to-transparent mb-3"></div>
+
+    </div>
+
+    <!-- All Workout Filters -->
+    <form method="GET" class="reveal mb-12 relative overflow-hidden bg-gradient-to-br from-white via-mist-50 to-[#edf6fc] rounded-[2rem] border border-mist-200 shadow-xl shadow-ocean-900/5 p-6 md:p-8">
+
+      <div class="absolute -top-24 -right-20 w-64 h-64 rounded-full bg-gold-400/10 blur-[80px] pointer-events-none"></div>
+
+      <div class="relative">
+
+        <div class="flex items-center gap-3 mb-7">
+          <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-700 to-ocean-900 text-white flex items-center justify-center shadow-lg shadow-ocean-800/20">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M4 6h16M7 12h10m-7 6h4"/>
+              <circle cx="8" cy="6" r="1.5" fill="currentColor"/>
+              <circle cx="15" cy="12" r="1.5" fill="currentColor"/>
+              <circle cx="12" cy="18" r="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+
+          <div>
+            <h3 class="font-serif text-xl text-ocean-900">Find Your Perfect Workout</h3>
+            <p class="text-xs text-ink-500 mt-1">Personalise your fitness experience</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- Activity Filter -->
+          <div>
+            <label for="activity" class="block text-sm font-medium text-ocean-900 mb-2">
+              Filter by Activity
+            </label>
+
+            <select name="activity" id="activity"
+              class="w-full rounded-xl border border-mist-200 bg-white px-4 py-3.5 text-sm text-ink-700 outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-600/10 transition">
+              <option value="">All Activities</option>
+
+              {% for value, label in activities %}
+                <option value="{{ value }}" {% if selected_activity == value %}selected{% endif %}>
+                  {{ label }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Level Filter -->
+          <div>
+            <label for="level" class="block text-sm font-medium text-ocean-900 mb-2">
+              Filter by Level
+            </label>
+
+            <select name="level" id="level"
+              class="w-full rounded-xl border border-mist-200 bg-white px-4 py-3.5 text-sm text-ink-700 outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-600/10 transition">
+              <option value="">All Levels</option>
+
+              {% for value, label in levels %}
+                <option value="{{ value }}" {% if selected_level == value %}selected{% endif %}>
+                  {{ label }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Duration Filter -->
+          <div>
+            <label for="duration" class="block text-sm font-medium text-ocean-900 mb-2">
+              Filter by Duration
+            </label>
+
+            <select name="duration" id="duration"
+              class="w-full rounded-xl border border-mist-200 bg-white px-4 py-3.5 text-sm text-ink-700 outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-600/10 transition">
+              <option value="">Any Duration</option>
+
+              <option value="10-20" {% if selected_duration == '10-20' %}selected{% endif %}>
+                10–20 Minutes
+              </option>
+
+              <option value="20-30" {% if selected_duration == '20-30' %}selected{% endif %}>
+                20–30 Minutes
+              </option>
+
+              <option value="30+" {% if selected_duration == '30+' %}selected{% endif %}>
+                30+ Minutes
+              </option>
+            </select>
+          </div>
+
+          <!-- Equipment Filter -->
+          <div>
+            <label for="equipment" class="block text-sm font-medium text-ocean-900 mb-2">
+              Filter by Equipment
+            </label>
+
+            <select name="equipment" id="equipment"
+              class="w-full rounded-xl border border-mist-200 bg-white px-4 py-3.5 text-sm text-ink-700 outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-600/10 transition"
+              {% if no_equipment %}disabled{% endif %}>
+              <option value="">All Equipment</option>
+
+              {% for item in equipment_options %}
+                <option value="{{ item.id }}" {% if selected_equipment == item.id|stringformat:"s" %}selected{% endif %}>
+                  {{ item.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- No Equipment Checkbox -->
+          <div class="flex items-center pt-2 sm:pt-8">
+            <label for="no_equipment" class="flex items-center gap-3 text-sm text-ocean-900 cursor-pointer">
+              <input type="checkbox" name="no_equipment" id="no_equipment" value="on"
+                {% if no_equipment %}checked{% endif %}
+                class="h-5 w-5 rounded border-mist-300 text-ocean-800 focus:ring-ocean-600"
+                onchange="document.getElementById('equipment').disabled = this.checked">
+              No Equipment Needed
+            </label>
+          </div>
+
+          <!-- Sorting -->
+          <div>
+            <label for="sort" class="block text-sm font-medium text-ocean-900 mb-2">
+              Sort Workouts
+            </label>
+
+            <select name="sort" id="sort"
+              class="w-full rounded-xl border border-mist-200 bg-white px-4 py-3.5 text-sm text-ink-700 outline-none focus:border-ocean-600 focus:ring-2 focus:ring-ocean-600/10 transition">
+              <option value="recommended" {% if selected_sort == 'recommended' %}selected{% endif %}>
+                Recommended
+              </option>
+
+              <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>
+                Newest
+              </option>
+
+              <option value="popular" {% if selected_sort == 'popular' %}selected{% endif %}>
+                Most Popular
+              </option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-3 mt-8 pt-6 border-t border-mist-200">
+
+          <button type="submit"
+            class="rounded-full bg-gradient-to-r from-ocean-800 to-ocean-900 px-8 py-3.5 text-sm font-medium text-white shadow-lg shadow-ocean-900/20 hover:shadow-xl hover:-translate-y-0.5 transition duration-300">
+            Apply Filters
+          </button>
+
+          <a href="{% url 'workouts:list' %}"
+            class="rounded-full border border-mist-300 bg-white px-8 py-3.5 text-sm font-medium text-ocean-800 hover:bg-mist-100 hover:border-ocean-300 transition duration-300">
+            Reset Filters
+          </a>
+
+        </div>
+
+      </div>
+    </form>
+
+    {% if workouts %}
+
+      <!-- Workout Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        {% for workout in workouts %}
+
+          <a href="{% url 'workouts:detail' workout.pk %}"
+            class="reveal group block bg-white rounded-[1.75rem] overflow-hidden border border-mist-200 shadow-sm hover:shadow-2xl hover:shadow-ocean-900/10 hover:-translate-y-2 transition duration-500">
+
+            <div class="relative h-64 bg-mist-100 overflow-hidden">
+
+              {% if workout.image %}
+                <img src="{{ workout.image.url }}" alt="{{ workout.title }}"
+                  class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+              {% else %}
+                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-mist-100 to-mist-200">
+                  <span class="font-serif text-5xl text-ocean-300">A.</span>
+                </div>
+              {% endif %}
+
+              <div class="absolute inset-0 bg-gradient-to-t from-ocean-900/35 via-transparent to-transparent opacity-70 group-hover:opacity-100 transition duration-500"></div>
+
+              <span class="absolute top-4 left-4 bg-white/90 backdrop-blur rounded-full px-4 py-2 text-xs font-medium text-ocean-800 shadow-md">
+                {{ workout.get_activity_type_display }}
+              </span>
+
+              <span class="absolute bottom-4 right-4 rounded-full bg-ocean-900/80 backdrop-blur px-4 py-2 text-xs text-white border border-white/20">
+                {{ workout.duration_minutes }} min
+              </span>
+
+            </div>
+
+            <div class="p-6">
+
+              <div class="flex items-center justify-between gap-3 text-xs text-ink-500 mb-4">
+                <span>{{ workout.get_level_display }}</span>
+                <span class="text-gold-600 font-medium">{{ workout.calories }} kcal</span>
+              </div>
+
+              <h3 class="font-serif text-2xl text-ocean-900 group-hover:text-ocean-700 transition">
+                {{ workout.title }}
+              </h3>
+
+              <p class="mt-3 text-sm text-ink-500 leading-6">
+                {{ workout.description|truncatewords:18 }}
+              </p>
+
+              <div class="mt-6 pt-5 border-t border-mist-200 flex items-center justify-between">
+
+                <div>
+                  <p class="text-xs text-ink-500">Your trainer</p>
+
+                  {% if workout.trainer %}
+                    <a href="{% url 'workouts:trainer_detail' workout.trainer.pk %}"
+                       class="text-sm font-medium text-ocean-800 mt-1 inline-block hover:text-gold-600 transition"
+                       onclick="event.stopPropagation();">
+                      {{ workout.trainer.name }} →
+                    </a>
+                  {% else %}
+                    <p class="text-sm font-medium text-ocean-800 mt-1">
+                      Aurelle Team
+                    </p>
+                  {% endif %}
+                </div>
+
+                <span class="text-gold-600 text-sm font-semibold group-hover:translate-x-1 transition">
+                  Explore →
+                </span>
+
+              </div>
+
+            </div>
+
+          </a>
+
+        {% endfor %}
+
+      </div>
+
+    {% else %}
+
+      <div class="reveal text-center py-20 px-6 rounded-[2rem] bg-gradient-to-br from-white to-mist-100 border border-mist-200 shadow-sm">
+
+        <p class="font-serif text-3xl text-ocean-900">
+          No workouts found.
+        </p>
+
+        <p class="mt-4 text-sm text-ink-500">
+          Try selecting different activity, fitness level, duration or equipment filters.
+        </p>
+
+        <a href="{% url 'workouts:list' %}" class="inline-block mt-6 rounded-full bg-gradient-to-r from-ocean-800 to-ocean-900 px-8 py-3 text-sm text-white shadow-lg hover:-translate-y-0.5 transition">
+          View All Workouts
+        </a>
+
+      </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Premium Bottom Banner -->
+<section class="reveal max-w-7xl mx-auto px-6 pb-16">
+
+  <div class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#17507d] via-[#123f66] to-[#081f38] px-8 py-16 md:p-20 text-center shadow-2xl shadow-ocean-900/15">
+
+    <div class="absolute -top-32 -right-20 w-80 h-80 rounded-full bg-ocean-300/20 blur-[100px] pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-20 w-80 h-80 rounded-full bg-gold-400/15 blur-[100px] pointer-events-none"></div>
+
+    <div class="relative">
+
+      <p class="text-gold-400 text-xs uppercase tracking-[0.3em] mb-5">
+        Find your rhythm
+      </p>
+
+      <h2 class="font-serif text-3xl md:text-5xl text-white leading-tight">
+        A little structure. <span class="italic text-[#d9bb78]">A lot of progress.</span>
+      </h2>
+
+      <p class="text-mist-200 mt-6 max-w-xl mx-auto text-sm leading-7">
+        Follow a thoughtfully designed fitness program and make every
+        movement count. Completely free, always.
+      </p>
+
+      <a href="{% url 'programs:list' %}" class="inline-block mt-9 bg-gradient-to-r from-[#d9bb78] to-[#c39b45] text-ocean-900 rounded-full px-9 py-4 text-sm font-semibold shadow-xl shadow-black/20 hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+        Explore Programs
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

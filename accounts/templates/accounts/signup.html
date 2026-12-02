@@ -1,0 +1,267 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Account | Aurelle Fitness{% endblock %}
+
+{% block content %}
+
+<section class="min-h-screen py-16 px-6 bg-gradient-to-br from-mist-50 via-white to-mist-100">
+
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Left Content -->
+        <div class="hidden lg:block reveal">
+
+            <span class="inline-block text-sm uppercase tracking-[0.25em] text-gold-600 font-semibold mb-5">
+                Welcome to Aurelle
+            </span>
+
+            <h1 class="font-serif text-5xl xl:text-6xl text-ocean-900 leading-tight">
+                Begin Your
+                <span class="text-gold-500 italic">Wellness</span>
+                Journey.
+            </h1>
+
+            <p class="mt-6 text-ink-500 leading-relaxed text-lg max-w-lg">
+                Create your free account and make your fitness journey
+                more personal. Discover workouts, explore programs and
+                save your favourite exercises.
+            </p>
+
+            <div class="mt-10 space-y-5">
+
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-full bg-ocean-100 text-ocean-800 flex items-center justify-center">
+                        ✓
+                    </div>
+                    <p class="text-ink-700">Explore free fitness resources</p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-full bg-ocean-100 text-ocean-800 flex items-center justify-center">
+                        ✓
+                    </div>
+                    <p class="text-ink-700">Save your favourite workouts</p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-full bg-ocean-100 text-ocean-800 flex items-center justify-center">
+                        ✓
+                    </div>
+                    <p class="text-ink-700">Build healthy habits at your pace</p>
+                </div>
+
+            </div>
+
+            <p class="mt-12 font-serif italic text-2xl text-ocean-800">
+                Move well. Feel well. Live well.
+            </p>
+
+        </div>
+
+
+        <!-- Signup Form -->
+        <div class="reveal">
+
+            <div class="bg-white rounded-3xl shadow-2xl shadow-ocean-900/10 border border-mist-200 p-7 sm:p-10">
+
+                <div class="text-center mb-8">
+
+                    <div class="mx-auto w-14 h-14 rounded-full bg-gradient-to-br from-ocean-600 to-ocean-900 text-white font-serif text-2xl flex items-center justify-center shadow-lg">
+                        A
+                    </div>
+
+                    <h2 class="font-serif text-3xl text-ocean-900 mt-5">
+                        Create Your Account
+                    </h2>
+
+                    <p class="text-sm text-ink-500 mt-2">
+                        Join Aurelle Fitness. It's completely free.
+                    </p>
+
+                </div>
+
+
+                <!-- Django Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="mb-5 p-4 rounded-xl text-sm
+                            {% if message.tags == 'error' %}
+                                bg-red-50 text-red-700 border border-red-200
+                            {% else %}
+                                bg-green-50 text-green-700 border border-green-200
+                            {% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+
+                <!-- General Form Errors -->
+                {% if form.non_field_errors %}
+                    <div class="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                <form method="POST" action="{% url 'accounts:signup' %}" class="space-y-5">
+
+                    {% csrf_token %}
+
+                    <!-- First and Last Name -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+
+                        <div>
+                            <label class="block text-sm font-medium text-ink-700 mb-2">
+                                First Name
+                            </label>
+
+                            {{ form.first_name }}
+
+                            {% for error in form.first_name.errors %}
+                                <p class="text-red-600 text-xs mt-1">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-ink-700 mb-2">
+                                Last Name
+                            </label>
+
+                            {{ form.last_name }}
+
+                            {% for error in form.last_name.errors %}
+                                <p class="text-red-600 text-xs mt-1">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Username -->
+                    <div>
+                        <label class="block text-sm font-medium text-ink-700 mb-2">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% for error in form.username.errors %}
+                            <p class="text-red-600 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-medium text-ink-700 mb-2">
+                            Email Address
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+                            <p class="text-red-600 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Password -->
+                    <div>
+                        <label class="block text-sm font-medium text-ink-700 mb-2">
+                            Password
+                        </label>
+
+                        {{ form.password1 }}
+
+                        {% for error in form.password1.errors %}
+                            <p class="text-red-600 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Confirm Password -->
+                    <div>
+                        <label class="block text-sm font-medium text-ink-700 mb-2">
+                            Confirm Password
+                        </label>
+
+                        {{ form.password2 }}
+
+                        {% for error in form.password2.errors %}
+                            <p class="text-red-600 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Password Help -->
+                    <p class="text-xs text-ink-500 leading-relaxed">
+                        Use a strong password that you haven't used elsewhere.
+                    </p>
+
+
+                    <!-- Submit -->
+                    <button
+                        type="submit"
+                        class="w-full py-3.5 rounded-full bg-ocean-800 text-white font-medium tracking-wide hover:bg-ocean-900 hover:shadow-xl hover:shadow-ocean-800/20 transition duration-300">
+
+                        Create Free Account
+
+                    </button>
+
+                </form>
+
+
+                <!-- Login Link -->
+                <div class="text-center mt-7 text-sm text-ink-500">
+
+                    Already have an account?
+
+                    <a href="#"
+                       class="font-semibold text-ocean-700 hover:text-gold-600 transition">
+                        Log in
+                    </a>
+
+                </div>
+
+                <div class="mt-7 pt-6 border-t border-mist-200 text-center">
+
+                    <a href="/" class="text-sm text-ink-500 hover:text-ocean-700 transition">
+                        ← Continue exploring without an account
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    .form-input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #cfe8f7;
+        border-radius: 12px;
+        background: #f8fcff;
+        color: #2c4156;
+        outline: none;
+        transition: all .25s ease;
+    }
+
+    .form-input:focus {
+        border-color: #2b86c5;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(43, 134, 197, .12);
+    }
+
+    .form-input::placeholder {
+        color: #91a6b8;
+    }
+</style>
+
+{% endblock %}
